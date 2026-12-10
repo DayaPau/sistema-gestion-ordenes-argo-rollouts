@@ -17,7 +17,7 @@ import java.nio.charset.StandardCharsets;
  */
 public final class OrderHttpServer {
 
-  private static final String VERSION = "v1";
+  private static final String VERSION = "v2";
   private static final int PORT = 8080;
 
   private OrderHttpServer() {
@@ -90,7 +90,7 @@ public final class OrderHttpServer {
               color: #1e293b;
             }
             header {
-              background: #1e40af;
+              background: #047857;
               color: white;
               padding: 30px;
             }
@@ -111,22 +111,44 @@ public final class OrderHttpServer {
               color: #15803d;
               font-weight: bold;
             }
+            .metric {
+              background: #ecfdf5;
+              border: 1px solid #a7f3d0;
+              border-radius: 10px;
+              padding: 20px;
+              margin: 20px 0;
+            }
+            .metric strong {
+              display: block;
+              font-size: 36px;
+              color: #047857;
+              margin-top: 8px;
+            }
           </style>
         </head>
         <body>
           <header>
             <h1>Sistema de Gestion de Ordenes</h1>
-            <h2>Version 1.0 - Stable Release</h2>
+            <h2>Version 2.0 - New Release</h2>
           </header>
           <main>
             <p class="status">Servicio operativo</p>
+
+            <div class="metric">
+              <span>Total de ordenes registradas</span>
+              <strong>%d</strong>
+            </div>
+
             <h2>Ordenes registradas</h2>
             <pre>%s</pre>
+
             <p>Procesos de Software - Argo Rollouts</p>
           </main>
         </body>
         </html>
-        """.formatted(orders);
+        """.formatted(
+            service.getRegisteredOrders().size(),
+            orders);
   }
 
   private static void respond(
