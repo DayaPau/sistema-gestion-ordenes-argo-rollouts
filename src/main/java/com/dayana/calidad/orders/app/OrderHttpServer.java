@@ -17,7 +17,7 @@ import java.nio.charset.StandardCharsets;
  */
 public final class OrderHttpServer {
 
-  private static final String VERSION = "v2";
+  private static final String VERSION = "v3-faulty";;
   private static final int PORT = 8080;
 
   private OrderHttpServer() {
@@ -44,7 +44,8 @@ public final class OrderHttpServer {
         respond(exchange, 200, "text/plain", "OK"));
 
     server.createContext("/orders", exchange ->
-        respond(exchange, 200, "text/plain", getOrders(orderService)));
+        respond(exchange, 500, "text/plain", 
+          "ERROR: Order processing service unavailable"));
 
     server.start();
 
@@ -90,7 +91,7 @@ public final class OrderHttpServer {
               color: #1e293b;
             }
             header {
-              background: #047857;
+              background: #b91c1c;
               color: white;
               padding: 30px;
             }
@@ -129,7 +130,7 @@ public final class OrderHttpServer {
         <body>
           <header>
             <h1>Sistema de Gestion de Ordenes</h1>
-            <h2>Version 2.0 - New Release</h2>
+            <h2>Version 3.0 - Faulty Release</h2>
           </header>
           <main>
             <p class="status">Servicio operativo</p>
