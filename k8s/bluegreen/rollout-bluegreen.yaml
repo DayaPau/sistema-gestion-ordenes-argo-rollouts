@@ -1,0 +1,59 @@
+
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+
+metadata:
+  name: orders-bluegreen
+  namespace: orders-demo
+
+spec:
+  replicas: 2
+  revisionHistoryLimit: 3
+
+  selector:
+    matchLabels:
+      app: orders-bluegreen
+
+  template:
+    metadata:
+      labels:
+        app: orders-bluegreen
+
+    spec:
+      containers:
+        - name: order-management
+          image: order-management:v1
+          imagePullPolicy: Never
+
+          ports:
+            - name: http
+              containerPort: 8080
+
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5
+
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+
+  strategy:
+    blueGreen:
+      activeService: orders-active
+      previewService: orders-preview
+      autoPromotionEnabled: false
+      scaleDownDelaySeconds: 60
