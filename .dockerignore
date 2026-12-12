@@ -1,0 +1,9 @@
+.git
+.github
+.circleci
+target
+docs
+.idea
+.vscode
+*.log
+Jenkinsfile
